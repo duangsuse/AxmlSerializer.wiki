@@ -5,6 +5,8 @@
 
 首先：AXMLParser 它怎么看 AXML 文件格式：
 
+
+```c
 Axml -> little-endian
   int 0x00080003 （其实这种定义是不足够健壮的，它利用了 Top Chunk 的性质，硬编码了 Chunk Type 和 Chunk Header Length） 
   int chunkSize
@@ -36,3 +38,4 @@ StringBlock -> little-endian
     styles = int[size / 4]
     prop remaining = size % 4
     if remaining >= 1 then while remaining-- >0 do skipByte
+```

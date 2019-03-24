@@ -58,5 +58,41 @@ xmlTag -> little-endian
     case 3 TagEnd
     case 4 TextNode
 
+DocStart ->
+  int namespace
+  int name
 
+DocEnd ->
+  int namespace
+  int name
+
+TagStart ->
+  int FF_FF_FF_FF
+  int tagName
+  int flags
+  int attrCount
+  int unknown
+  Attribute{attrCount}
+
+Attribute ->
+  int
+    namespace
+    name
+    valueString
+    valueType
+    value
+
+
+TagEnd ->
+  int FF_FF_FF_FF
+  int tagName
+
+TextNode ->
+  int tagName
+  int unknown
+  int unknown
+
+DocEnd ->
+  int namespace
+  int name
 ```

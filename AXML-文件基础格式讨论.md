@@ -12,6 +12,12 @@ Axml -> little-endian
   int chunkSize
 
   StringBlock strb
+  checkType(RESOURCEIDS_CHUNK_TYPE)
+  int resChunkSize
+  assert (resChunkSize < 8 || (resChunkSize % 4) != 0)
+  resouceIds[resChunkSize / 4 - 2]
+
+  xmlTag+
 
 StringBlock -> little-endian
   skipCheckChunkTypeInt(CHUNK_STRINGPOOL_TYPE, CHUNK_NULL_TYPE)
@@ -38,4 +44,19 @@ StringBlock -> little-endian
     styles = int[size / 4]
     prop remaining = size % 4
     if remaining >= 1 then while remaining-- >0 do skipByte
+
+xmlTag -> little-endian
+  int tagType
+  int srcLen
+  int srcLine
+  int FF_FF_FF_FF
+
+  switch tagType &0xff
+    case 0 DocStart
+    case 1 DocEnd
+    case 2 TagStart
+    case 3 TagEnd
+    case 4 TextNode
+
+
 ```

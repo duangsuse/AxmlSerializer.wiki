@@ -2,7 +2,7 @@
 
 为了使 AxmlSerializer 能够优雅地处理二进制文件格式，必须有一个合适的类辅助它完成底层的二进制操作，诸如读写整形数、字符串等
 
-参考 [加强版二进制读写器 BinaryDataReader]https://www.cnblogs.com/conmajia/p/a-more-powerful-binary-reader-writer.html）
+参考 [加强版二进制读写器 BinaryDataReader](https://www.cnblogs.com/conmajia/p/a-more-powerful-binary-reader-writer.html）
 
 `java.io.DataInput` 是一个二进制流接口规范，但是明显地，我们只是应该将它的实例作为输入，再加以过程组合形成新的体系。
 `DataInputStream` 是它的一个实现
